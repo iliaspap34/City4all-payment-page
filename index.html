@@ -3,225 +3,1333 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>City4All Business</title>
+<title>City4All Business — Partnership Configurator</title>
+<meta name="description" content="City4All partnership configurator: choose locations, services and duration, see the price instantly and send a partnership request. Greek / English.">
 <style>
-:root{--navy:#00304d;--blue:#005e95;--green:#55eb34;--tint:#e9f4fc;--ink:#1b2733;--muted:#4a5865;--line:#d5dde4;--err:#a31515}
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.55 "Avenir Next","Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);background:#fff}
-.wrap{width:min(1000px,100% - 2rem);margin:0 auto;padding:1.5rem 0 2rem}
-h1{color:var(--navy);font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.2;margin:0 0 .5rem}
-h2,h3{color:var(--navy);margin:0 0 .4rem;line-height:1.25}
-p{margin:0 0 .8rem}
-.note{background:#fff6dd;border:1px solid #d9a400;color:#5c4300;border-radius:6px;padding:.6rem .9rem;font-size:.92rem;margin:1rem 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin:1.2rem 0}
-.card{border:1px solid var(--line);border-radius:8px;padding:1.1rem;display:flex;flex-direction:column;min-width:0}
-.card.main{border:2px solid var(--blue)}
-.card .tag{font-size:.78rem;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.05em}
-.price{font-size:1.6rem;font-weight:800;color:var(--navy);margin:.2rem 0 0;line-height:1.1}
-.price small{font-size:.85rem;font-weight:500;color:var(--muted)}
-.hint{font-size:.85rem;color:#7a4f00;margin:.1rem 0 .6rem}
-.card ul{margin:.2rem 0 1rem;padding-left:1.1rem;flex:1}
-.card li{margin-bottom:.3rem;font-size:.95rem}
-.btn{font:inherit;font-weight:700;border:2px solid var(--navy);background:#fff;color:var(--navy);padding:.7rem 1rem;border-radius:6px;cursor:pointer;min-height:46px;width:100%}
-.btn:hover{background:var(--tint)}
-.btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}
-.btn.solid:hover{background:var(--navy)}
-.btn[disabled]{opacity:.6;cursor:wait}
-.support{background:var(--navy);color:#fff;border-radius:8px;padding:1.1rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
-.support h2{color:#fff}.support p{margin:0;color:#dbe9f3;max-width:60ch;font-size:.95rem}
-.support .btn{width:auto;background:var(--green);border-color:var(--green);color:var(--navy)}
-.fine{font-size:.85rem;color:var(--muted);margin-top:1rem}
-a{color:var(--blue)}
-:focus-visible{outline:3px solid #27a6f5;outline-offset:2px}
+  /* Ίδια παλέτα/γραμματοσειρά με τον Τοίχο Προσβασιμότητας (σε λευκό φόντο). */
+  :root{
+    --navy:#0f1b2b; --blue:#15803d; --blue-2:#15803d; --green:#86c99e; --green-ink:#15803d;
+    --tint:#e8f5ee; --tint-2:#f0fdf4; --ink:#334155; --muted:#64748b; --line:#e2e8f0;
+    --err:#b91c1c; --ok:#15803d; --white:#fff; --radius:1rem;
+    --shadow:0 10px 30px rgba(4,9,16,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.55 'Segoe UI', Roboto, Arial, sans-serif;color:var(--ink);background:#fff}
+  h1,h2,h3{color:var(--navy);margin:0;line-height:1.22;font-weight:600;letter-spacing:-.3px}
+  p{margin:0 0 .8rem}
+  a{color:var(--green-ink)}
+  .wrap{width:min(1120px,100% - 2rem);margin:0 auto}
+  .muted{color:var(--muted);font-size:.9rem}
+  .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  :focus-visible{outline:3px solid var(--blue-2);outline-offset:2px;border-radius:4px}
 
-/* popups */
-dialog{border:0;padding:0;border-radius:10px;width:min(560px,calc(100% - 1rem));max-height:calc(100dvh - 1rem);box-shadow:0 12px 40px rgba(0,0,0,.35);color:var(--ink)}
-dialog::backdrop{background:rgba(0,30,50,.6)}
-.bar{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:.65rem .9rem;border-radius:10px 10px 0 0}
-.bar strong{font-size:.98rem}
-.x{background:none;border:0;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
-.body{padding:1rem;overflow:auto;max-height:calc(100dvh - 5rem)}
-.row{display:flex;align-items:baseline;gap:.6rem;border-bottom:1px solid var(--line);padding:.35rem 0}
-.row>label,.row>span.k{width:4.6rem;flex:none;color:var(--muted);font-size:.9rem}
-.row input,.row textarea{flex:1;min-width:0;border:0;font:inherit;color:var(--ink);padding:.4rem .2rem;background:transparent}
-.row input:focus,.row textarea:focus{outline:2px solid #27a6f5;outline-offset:1px}
-.row.ro input{color:var(--muted)}
-.row.big{display:block;border-bottom:0}
-.row.big textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:6px;padding:.6rem;margin-top:.4rem}
-.err{color:var(--err);font-size:.88rem;font-weight:600;margin:.15rem 0 0 5.2rem;display:none}
-.bad .err{display:block}
-.bad input,.bad textarea{outline:2px solid var(--err)}
-.chk{display:flex;gap:.55rem;margin:.8rem 0 .3rem;font-size:.9rem;align-items:flex-start}
-.chk input{width:1.2rem;height:1.2rem;margin-top:.15rem;flex:none}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.msg{border-radius:6px;padding:.7rem .9rem;margin:.8rem 0 0;display:none;font-size:.93rem}
-.msg.show{display:block}.msg.bad2{background:#fff8f8;border:1px solid var(--err);color:#6b0f0f}
-.actions{display:flex;gap:.6rem;margin-top:.9rem;flex-wrap:wrap}
-.actions .btn{width:auto;flex:1 1 auto}
-.ok h2{font-size:1.25rem}.ok p{font-size:.96rem}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:480px){.row.ro input{font-size:.82rem}.row{flex-wrap:wrap}.row>label,.row>span.k{width:100%}.err{margin-left:0}}
+  /* ---------- Header ---------- */
+  .site-head{border-bottom:1px solid var(--line);background:#fff}
+  .head-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
+  .brand{display:flex;align-items:baseline;gap:.45rem;font-weight:600;color:var(--navy);font-size:1.15rem;letter-spacing:-.3px}
+  .brand span{font-weight:600;color:var(--green-ink);font-size:.95rem}
+  .brand::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--green-ink);display:inline-block;margin-right:.15rem;align-self:center}
+  .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:.2rem;gap:.15rem;background:var(--tint-2)}
+  .lang button{border:0;background:transparent;font:inherit;font-size:.82rem;font-weight:600;color:var(--muted);padding:.35rem .8rem;border-radius:999px;cursor:pointer;min-height:36px}
+  .lang button[aria-pressed="true"]{background:var(--green-ink);color:#fff}
+  .lang button:hover{color:var(--navy)}
+  .lang button[aria-pressed="true"]:hover{color:#fff}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:2.2rem 0 1.4rem}
+  .eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 .6rem;color:var(--green-ink);font-size:.76rem;font-weight:600;letter-spacing:2px;text-transform:uppercase}
+  .eyebrow::before{content:"";display:block;width:28px;height:1px;background:var(--green-ink);flex:none}
+  .hero h1{font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-1.1px;max-width:22ch;font-weight:600}
+  .lead{max-width:66ch;margin-top:.8rem;color:var(--muted);font-size:1.02rem;line-height:1.7}
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+  .chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--tint);color:var(--green-ink);border:1px solid #cde7d7;border-radius:999px;padding:.35rem .75rem;font-size:.8rem;font-weight:600}
+  .chip svg{width:.95rem;height:.95rem;flex:none}
+
+  /* ---------- Layout ---------- */
+  .config{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:1.6rem;align-items:start;padding-bottom:3rem}
+  @media (max-width:980px){.config{grid-template-columns:1fr}}
+
+  .step{border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.25rem 1.25rem;margin-bottom:1rem;background:#fff;box-shadow:0 2px 10px rgba(4,9,16,.04)}
+  .step-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.85rem}
+  .step-head h2{display:flex;align-items:center;gap:.6rem;font-size:1.05rem;letter-spacing:-.1px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:1.65rem;height:1.65rem;border-radius:50%;background:var(--green-ink);color:#fff;font-size:.8rem;font-weight:600;flex:none}
+  .step-help{margin:-.35rem 0 .9rem;color:var(--muted);font-size:.88rem}
+
+  /* Info button */
+  .info{border:1px solid var(--line);background:#fff;color:var(--green-ink);width:2rem;height:2rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+  .info svg{width:1.1rem;height:1.1rem;display:block}
+  .info:hover{background:var(--tint);border-color:#cde7d7;color:var(--navy)}
+  .info-link{border:0;background:none;padding:.25rem 0 0;color:var(--green-ink);font:inherit;font-size:.82rem;font-weight:600;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;width:auto;min-height:auto}
+  .info-link:hover{color:var(--navy)}
+
+  /* ---------- Locations ---------- */
+  .stepper{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+  .stepper-box{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+  .stepper button{width:3rem;height:3rem;border:0;background:#fff;color:var(--navy);font-size:1.5rem;line-height:1;cursor:pointer;font-family:inherit}
+  .stepper button:hover:not(:disabled){background:var(--tint);color:var(--green-ink)}
+  .stepper button:disabled{opacity:.35;cursor:not-allowed}
+  .stepper output{min-width:4.4rem;text-align:center;font-weight:600;color:var(--navy);font-size:1.2rem;border-left:1px solid var(--line);border-right:1px solid var(--line);height:3rem;display:flex;align-items:center;justify-content:center;padding:0 .4rem}
+  .stepper .unit{color:var(--muted);font-size:.9rem}
+  .note{margin:.8rem 0 0;font-size:.86rem;color:var(--muted)}
+  .note.is-warn{color:#7a4f00;background:#fff6dd;border:1px solid #d9a400;border-radius:8px;padding:.55rem .7rem}
+
+  /* ---------- Services ---------- */
+  .svc{border:1px solid var(--line);border-radius:10px;padding:1rem 1rem .95rem;margin-top:.8rem;background:#fff}
+  .svc:first-of-type{margin-top:0}
+  .svc--required{border-color:#cde7d7;background:linear-gradient(180deg,var(--tint-2),#fff);box-shadow:inset 4px 0 0 var(--green-ink)}
+  .svc-top{display:flex;align-items:flex-start;gap:.6rem}
+  .svc-top h3{font-size:1rem;letter-spacing:-.1px;flex:1}
+  .svc-desc{margin:.45rem 0 .55rem;color:var(--muted);font-size:.9rem;max-width:62ch}
+  .svc-price{margin:0;font-weight:600;color:var(--navy);font-size:.9rem}
+  .svc-price small{font-weight:500;color:var(--muted)}
+  .tag{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.18rem .55rem;white-space:nowrap}
+  .tag--req{background:#e8f5ee;color:var(--green-ink)}
+  .tag--opt{background:#eef3f6;color:var(--muted)}
+  .tag--monthly{background:#e8f5ee;color:var(--green-ink)}
+  .svc-foot{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-top:.75rem;padding-top:.7rem;border-top:1px dashed var(--line)}
+  .svc-included{display:flex;align-items:center;gap:.4rem;color:var(--green-ink);font-size:.83rem;font-weight:700}
+  .svc-included svg{width:1rem;height:1rem;flex:none}
+
+  /* Switch */
+  .switch{position:relative;display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;user-select:none}
+  .switch input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;z-index:2}
+  .switch-ui{position:relative;width:2.7rem;height:1.5rem;border-radius:999px;background:#cbd5e1;transition:background .18s ease;flex:none}
+  .switch-ui::after{content:"";position:absolute;top:.16rem;left:.18rem;width:1.18rem;height:1.18rem;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .18s ease}
+  .switch input:checked + .switch-ui{background:var(--green-ink)}
+  .switch input:focus-visible + .switch-ui{outline:3px solid var(--blue-2);outline-offset:3px}
+  .switch input:checked + .switch-ui::after{transform:translateX(1.16rem)}
+  .switch input:disabled + .switch-ui{background:var(--green);opacity:.7}
+  .switch-label{font-size:.82rem;font-weight:600;color:var(--navy)}
+  .switch input:disabled ~ .switch-label{color:var(--green-ink)}
+
+  /* ---------- Duration ---------- */
+  .durations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55rem}
+  @media (max-width:640px){.durations{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .dur{position:relative;border:1px solid var(--line);border-radius:10px;background:#fff;padding:.75rem .5rem .7rem;text-align:center;cursor:pointer;transition:border-color .15s,background .15s,box-shadow .15s}
+  .dur input{position:absolute;opacity:0;width:1px;height:1px}
+  .dur:hover{border-color:#cde7d7;background:var(--tint-2)}
+  .dur:has(input:checked),
+  .dur.is-checked{border-color:var(--green-ink);background:var(--tint);box-shadow:0 0 0 1px var(--green-ink) inset}
+  .dur input:focus-visible + .dur-in{outline:3px solid var(--blue-2);outline-offset:4px;border-radius:6px}
+  .dur-in{display:flex;flex-direction:column;gap:.1rem;align-items:center}
+  .dur-in strong{font-size:1.2rem;color:var(--navy);line-height:1.1;font-weight:600}
+  .dur-in span{font-size:.78rem;color:var(--muted)}
+  .dur-in em{font-style:normal;font-size:.72rem;font-weight:600;color:var(--green-ink);background:#e8f5ee;border-radius:999px;padding:.12rem .45rem;margin-top:.25rem}
+  .dur-in em.is-zero{color:var(--muted);background:#eef3f6}
+
+  /* ---------- Form ---------- */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem 1rem}
+  @media (max-width:640px){.form-grid{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+  .field--full{grid-column:1/-1}
+  .field label{font-size:.82rem;font-weight:700;color:var(--navy)}
+  .field input,.field select,.field textarea{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.65rem .7rem;background:#fff;min-height:44px;width:100%}
+  .field textarea{min-height:96px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--green-ink);outline-offset:1px;border-color:var(--green-ink)}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--err);outline:2px solid var(--err);outline-offset:1px}
+  .err{color:var(--err);font-size:.8rem;font-weight:600;margin:0;display:none}
+  .field.invalid .err{display:block}
+  .consent{display:flex;align-items:flex-start;gap:.6rem;margin-top:1rem;font-size:.86rem;color:var(--muted)}
+  .consent input{width:1.2rem;height:1.2rem;margin-top:.15rem;flex:none;accent-color:var(--green-ink)}
+  .consent.invalid{color:var(--err)}
+  .consent.invalid input{outline:2px solid var(--err);outline-offset:2px}
+
+  /* ---------- Summary ---------- */
+  .summary{position:sticky;top:1rem;border:1px solid var(--line);border-radius:1.25rem;background:#fff;box-shadow:var(--shadow);overflow:hidden}
+  .summary-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:1.05rem 1.15rem .9rem;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(21,128,61,.07),rgba(134,201,158,.12))}
+  .summary-head h2{font-size:1.05rem}
+  .sum-body{padding:.9rem 1.1rem .2rem}
+  .sline{display:flex;justify-content:space-between;gap:1rem;padding:.34rem 0;font-size:.9rem;color:var(--muted)}
+  .sline b{color:var(--navy);font-weight:700;white-space:nowrap}
+  .sline--sub{border-top:1px solid var(--line);margin-top:.3rem;padding-top:.55rem;color:var(--navy);font-weight:700}
+  .sline--disc,.sline--disc b{color:var(--green-ink)}
+  .sline--head{margin-top:.35rem;font-size:.72rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--green-ink);border-top:1px solid var(--line);padding-top:.6rem}
+  .sum-total{padding:.95rem 1.15rem 1.05rem;border-top:1px solid var(--line);background:var(--tint-2)}
+  .sum-total .lbl{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .sum-total .amt{font-size:1.9rem;font-weight:600;color:var(--navy);letter-spacing:-.6px;line-height:1.15}
+  .sum-total .sub{font-size:.8rem;color:var(--muted)}
+  .custom-box{border:1px dashed var(--blue);background:var(--tint-2);border-radius:8px;padding:.75rem .8rem;margin:.4rem 0 .6rem}
+  .custom-box strong{display:block;color:var(--navy);margin-bottom:.2rem}
+  .custom-box p{margin:0;font-size:.86rem;color:var(--muted)}
+  .sum-actions{padding:0 1.1rem 1rem}
+  .btn{font:inherit;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--navy);padding:.7rem 1rem;border-radius:.75rem;cursor:pointer;min-height:46px;width:100%;transition:background .15s,color .15s,border-color .15s}
+  .btn:hover{background:var(--tint);border-color:#cde7d7}
+  .btn--primary{background:var(--green-ink);border-color:var(--green-ink);color:#fff}
+  .btn--primary:hover{background:#166534;border-color:#166534}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .sum-fine{padding:0 1.1rem 1rem;margin:0;font-size:.78rem;color:var(--muted)}
+  .alert{margin:0 1.1rem 1rem;padding:.7rem .8rem;border-radius:8px;background:#fff8f8;border:1px solid var(--err);color:#6b0f0f;font-size:.86rem;display:none}
+  .alert.show{display:block}
+  .alert a{color:var(--err);font-weight:700}
+
+  /* ---------- Dialogs ---------- */
+  dialog{border:1px solid var(--line);padding:0;border-radius:1.25rem;width:min(620px,calc(100% - 1rem));max-height:calc(100dvh - 1rem);box-shadow:0 25px 60px rgba(4,9,16,.25);color:var(--ink);background:#fff}
+  dialog::backdrop{background:rgba(4,9,16,.55)}
+  .bar{background:#fff;color:var(--navy);display:flex;justify-content:space-between;align-items:center;padding:.9rem 1rem .85rem 1.15rem;gap:1rem;border-bottom:1px solid var(--line)}
+  .bar strong{font-size:1.05rem;line-height:1.3;font-weight:600}
+  .x:hover{background:var(--green-ink);border-color:var(--green-ink);color:#fff}
+  .x{display:inline-flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--navy);font-size:1.4rem;line-height:1;cursor:pointer;flex:none}
+  .dlg-body{padding:1rem 1.1rem 1.15rem;overflow:auto;max-height:calc(100dvh - 5rem)}
+  .dlg-body h3{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--green-ink);margin:1rem 0 .35rem;font-weight:600}
+  .dlg-body h3:first-child{margin-top:0}
+  .dlg-body ul{margin:.2rem 0 .4rem;padding-left:1.1rem}
+  .dlg-body li{margin-bottom:.3rem;font-size:.92rem}
+  .dlg-body p{font-size:.94rem;color:var(--muted)}
+  .status-pill{display:inline-block;font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:.22rem .65rem;margin-bottom:.7rem;background:#e8f5ee;color:var(--green-ink)}
+  .status-pill.is-req{background:#e8f5ee;color:var(--green-ink)}
+  .ok h2{font-size:1.25rem;margin-bottom:.5rem}
+
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media (max-width:600px){
+    .hero{padding-top:1.5rem}
+    .step{padding:1rem}
+    .summary{position:static}
+    .brand{font-size:1.02rem}
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>City4All Business — συνεργασίες προσβασιμότητας</h1>
-  <p>Βοηθάμε επιχειρήσεις και φορείς να καταγράφουν και να επικοινωνούν ουσιαστικές πληροφορίες προσβασιμότητας, με ψηφιακό προφίλ και official banner. </p>
-  <p class="note" role="note"><strong>Προσχέδιο:</strong> οι τιμές είναι ενδεικτικές και δεν αποτελούν ενεργή προσφορά. Δεν γίνονται ηλεκτρονικές πληρωμές· τα κουμπιά ανοίγουν παράθυρο αποστολής μηνύματος. <span id="untested"></span></p>
 
-  <div class="grid">
-    <article class="card">
-      <span class="tag">Μικρομεσαίες επιχειρήσεις</span>
-      <h2>Inclusive Partners</h2>
-      <p class="price">€30<small> / 2 μήνες</small></p><p class="hint">Ενδεικτική τιμή βασικού πακέτου</p>
-      <ul><li>Ψηφιακό προφίλ επιχείρησης </li><li>City4all accessibility banner </li><li>Social Media posts</li><li>έλεγχος προσβασιμότητας</li></ul>
-      <button class="btn" data-open="inclusive">Εξερευνήστε τη συνεργασία</button>
-    </article>
-    <article class="card main">
-      <span class="tag">Μεγάλες επιχειρήσεις · πολλές τοποθεσίες</span>
-      <h2>Enterprise — Accessibility Partners</h2>
-      <p class="price">από €80<small> / 2 μήνες ή προσφορά</small></p><p class="hint">Ενδεικτική τιμή· εξαρτάται από τοποθεσίες και εύρος</p>
-      <ul><li>Όλα του Inclusive Partners</li><li>Ψηφιακό προφίλ επιχείρησης</li><li>City4all accessibility banner</li><li>Social Media posts</li> <li>έλεγχος προσβασιμότητας σημείων</li><li>ειδκός χάρτης σημείων επιχείρησης</li></ul>
-      <button class="btn solid" data-open="enterprise">Συζητήστε μια εταιρική συνεργασία</button>
-    </article>
-    <article class="card">
-      <span class="tag">Δήμοι · δημόσιοι φορείς</span>
-      <h2>Public Sector</h2>
-      <p class="price" style="font-size:1.2rem">Προσφορά κατόπιν συζήτησης</p><p class="hint">Χωρίς σταθερή τιμή</p>
-      <ul><li>Πληροφορίες προσβασιμότητας δημόσιων χώρων</li><li>Χαρτογράφηση σημείων</li><li>Events</li><li>ειδικός χάρτης σημείων φορέα</li></ul>
-      <button class="btn" data-open="public">Ζητήστε διαβούλευση για τον δημόσιο τομέα</button>
-    </article>
+<header class="site-head">
+  <div class="wrap head-in">
+    <div class="brand">City4All <span>Business</span></div>
+    <div class="lang" role="group" aria-label="Language / Γλώσσα">
+      <button type="button" data-lang="el" aria-pressed="true" lang="el">ΕΛ</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
   </div>
+</header>
 
-  <div class="support">
-    <div><h2>Στηρίξτε το City4All</h2><p>Η στήριξή σας μπορεί να βοηθήσει στη βελτίωση των πληροφοριών προσβασιμότητας και στην ανάπτυξη συμπεριληπτικών εργαλείων. <strong>Οι δωρεές δεν υποστηρίζονται ηλεκτρονικά προς το παρόν</strong>· το μήνυμα εκφράζει μόνο ενδιαφέρον και δεν γίνεται καμία χρέωση.</p></div>
-    <button class="btn" data-open="donation">Στηρίξτε το City4All</button>
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow" data-i18n="eyebrow"></p>
+    <h1 data-i18n="title"></h1>
+    <p class="lead" data-i18n="lead"></p>
+    <div class="chips">
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="chipNoPayment"></span>
+      </span>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19V5m0 14h16M8 15V9m4 6V7m4 8v-4" stroke-linecap="round"/></svg>
+        <span data-i18n="chipCustom"></span>
+      </span>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M6 7h9a3 3 0 010 6H7a3 3 0 000 6h9" stroke-linecap="round"/></svg>
+        <span data-i18n="chipAllIn"></span>
+      </span>
+    </div>
+  </section>
+
+  <div class="config">
+    <div class="col">
+
+      <!-- 1. Locations -->
+      <section class="step" aria-labelledby="h-loc">
+        <div class="step-head">
+          <h2 id="h-loc"><span class="num">1</span><span data-i18n="stepLocations"></span></h2>
+          <button type="button" class="info" data-info="locations" data-i18n-aria="ariaInfo" aria-label="Πληροφορίες">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" stroke-linecap="round" stroke-width="2"/><circle cx="12" cy="7.7" r="1.15" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
+        <p class="step-help" data-i18n="locHelp"></p>
+        <div class="stepper">
+          <div class="stepper-box">
+            <button type="button" id="loc-minus" aria-label="-" data-i18n-aria="ariaLess">&minus;</button>
+            <output id="loc-value" aria-live="polite" aria-describedby="loc-unit">1</output>
+            <button type="button" id="loc-plus" aria-label="+" data-i18n-aria="ariaMore">+</button>
+          </div>
+          <span class="unit" id="loc-unit" data-i18n="locationsUnit"></span>
+        </div>
+        <p class="note" id="loc-note"></p>
+      </section>
+
+      <!-- 2. Services -->
+      <section class="step" aria-labelledby="h-svc">
+        <div class="step-head">
+          <h2 id="h-svc"><span class="num">2</span><span data-i18n="stepServices"></span></h2>
+        </div>
+
+        <article class="svc svc--required">
+          <div class="svc-top">
+            <h3 data-i18n="svcRequiredTitle"></h3>
+            <span class="tag tag--req" data-i18n="tagRequired"></span>
+            <button type="button" class="info" data-info="accessibility" data-i18n-aria="ariaInfo" aria-label="Πληροφορίες">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" stroke-linecap="round" stroke-width="2"/><circle cx="12" cy="7.7" r="1.15" fill="currentColor" stroke="none"/></svg>
+            </button>
+          </div>
+          <p class="svc-desc" data-i18n="svcRequiredDesc"></p>
+          <p class="svc-price"><span data-i18n="svcRequiredPrice"></span></p>
+          <div class="svc-foot">
+            <span class="svc-included">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span data-i18n="included"></span>
+            </span>
+            <label class="switch">
+              <input type="checkbox" checked disabled aria-label="Included">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-label" data-i18n="alwaysIncluded"></span>
+            </label>
+          </div>
+        </article>
+
+        <article class="svc">
+          <div class="svc-top">
+            <h3 data-i18n="svcWallTitle"></h3>
+            <span class="tag tag--opt" data-i18n="tagOptional"></span>
+            <button type="button" class="info" data-info="wall" data-i18n-aria="ariaInfo" aria-label="Πληροφορίες">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" stroke-linecap="round" stroke-width="2"/><circle cx="12" cy="7.7" r="1.15" fill="currentColor" stroke="none"/></svg>
+            </button>
+          </div>
+          <p class="svc-desc" data-i18n="svcWallDesc"></p>
+          <p class="svc-price"><span id="svc-wall-price" data-i18n="svcWallPrice"></span></p>
+          <div class="svc-foot">
+            <span class="muted" data-i18n="svcWallHint"></span>
+            <label class="switch">
+              <input type="checkbox" id="svc-wall" role="switch" aria-describedby="svc-wall-price">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-label" data-i18n="addService"></span>
+            </label>
+          </div>
+        </article>
+
+        <article class="svc">
+          <div class="svc-top">
+            <h3 data-i18n="svcSocialTitle"></h3>
+            <span class="tag tag--monthly" data-i18n="tagMonthly"></span>
+            <button type="button" class="info" data-info="social" data-i18n-aria="ariaInfo" aria-label="Πληροφορίες">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" stroke-linecap="round" stroke-width="2"/><circle cx="12" cy="7.7" r="1.15" fill="currentColor" stroke="none"/></svg>
+            </button>
+          </div>
+          <p class="svc-desc" data-i18n="svcSocialDesc"></p>
+          <p class="svc-price"><span id="svc-social-price" data-i18n="svcSocialPrice"></span></p>
+          <div class="svc-foot">
+            <span class="muted" data-i18n="svcSocialHint"></span>
+            <label class="switch">
+              <input type="checkbox" id="svc-social" role="switch" aria-describedby="svc-social-price">
+              <span class="switch-ui" aria-hidden="true"></span>
+              <span class="switch-label" data-i18n="addService"></span>
+            </label>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Duration -->
+      <section class="step" aria-labelledby="h-dur">
+        <div class="step-head">
+          <h2 id="h-dur"><span class="num">3</span><span data-i18n="stepDuration"></span></h2>
+          <button type="button" class="info" data-info="duration" data-i18n-aria="ariaInfo" aria-label="Πληροφορίες">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" stroke-linecap="round" stroke-width="2"/><circle cx="12" cy="7.7" r="1.15" fill="currentColor" stroke="none"/></svg>
+          </button>
+        </div>
+        <p class="step-help" data-i18n="durHelp"></p>
+        <div class="durations" id="durations" role="radiogroup" aria-labelledby="h-dur"></div>
+      </section>
+
+      <!-- 4. Details -->
+      <section class="step" aria-labelledby="h-contact">
+        <div class="step-head">
+          <h2 id="h-contact"><span class="num">4</span><span data-i18n="stepDetails"></span></h2>
+        </div>
+        <form id="request-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-business" data-i18n="fBusiness"></label>
+              <input id="f-business" name="business" autocomplete="organization" required>
+              <p class="err" id="e-business"></p>
+            </div>
+            <div class="field">
+              <label for="f-contact" data-i18n="fContact"></label>
+              <input id="f-contact" name="contact" autocomplete="name" required>
+              <p class="err" id="e-contact"></p>
+            </div>
+            <div class="field">
+              <label for="f-email" data-i18n="fEmail"></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required>
+              <p class="err" id="e-email"></p>
+            </div>
+            <div class="field">
+              <label for="f-phone" data-i18n="fPhone"></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+              <p class="err" id="e-phone"></p>
+            </div>
+            <div class="field">
+              <label for="f-sector" data-i18n="fSector"></label>
+              <select id="f-sector" name="sector">
+                <option value="retail" data-i18n="secRetail"></option>
+                <option value="food" data-i18n="secFood"></option>
+                <option value="hospitality" data-i18n="secHospitality"></option>
+                <option value="health" data-i18n="secHealth"></option>
+                <option value="education" data-i18n="secEducation"></option>
+                <option value="culture" data-i18n="secCulture"></option>
+                <option value="services" data-i18n="secServices"></option>
+                <option value="tech" data-i18n="secTech"></option>
+                <option value="other" data-i18n="secOther"></option>
+                <option value="public" data-i18n="secPublic"></option>
+              </select>
+              <button type="button" class="info-link" id="public-info" data-info="public" data-i18n="publicInfoLink" hidden></button>
+              <p class="err" id="e-sector"></p>
+            </div>
+            <div class="field field--full">
+              <label for="f-notes" data-i18n="fNotes"></label>
+              <textarea id="f-notes" name="notes" maxlength="1500"></textarea>
+            </div>
+          </div>
+          <label class="consent" id="consent-wrap">
+            <input type="checkbox" id="f-consent">
+            <span data-i18n="consent"></span>
+          </label>
+          <p class="err" id="e-consent" style="margin-top:.35rem"></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- Summary -->
+    <aside class="summary" aria-labelledby="h-sum">
+      <div class="summary-head">
+        <h2 id="h-sum" data-i18n="summaryTitle"></h2>
+        <button type="button" class="info" data-info="pricing" data-i18n-aria="ariaInfo" aria-label="Πληροφορίες">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6" stroke-linecap="round" stroke-width="2"/><circle cx="12" cy="7.7" r="1.15" fill="currentColor" stroke="none"/></svg>
+        </button>
+      </div>
+      <div class="sum-body" id="sum-body"></div>
+      <div class="sum-total">
+        <div class="lbl" id="total-label" data-i18n="totalLabel"></div>
+        <div class="amt" id="total-amount">—</div>
+        <div class="sub" id="total-sub"></div>
+      </div>
+      <div class="sum-actions">
+        <button type="button" class="btn btn--primary" id="submit-btn" data-i18n="cta"></button>
+      </div>
+      <p class="sum-fine" data-i18n="fine"></p>
+      <div class="alert" id="form-alert" role="alert" tabindex="-1"></div>
+    </aside>
   </div>
-  <p class="fine">Η υποβολή είναι έκφραση ενδιαφέροντος, όχι αγορά, συνδρομή ή πληρωμή. Επικοινωνία: <a href="mailto:city4all2025@gmail.com">city4all2025@gmail.com</a></p>
-</div>
+</main>
 
-<!-- POPUP 1: compose -->
-<dialog id="compose" aria-labelledby="c-title">
-  <div class="bar"><strong id="c-title">Νέο μήνυμα</strong><button class="x" type="button" id="c-close" aria-label="Κλείσιμο">&times;</button></div>
-  <form class="body" id="form" novalidate>
-    <div class="row ro"><span class="k">Προς</span><input type="text" id="to" readonly aria-label="Παραλήπτης"></div>
-    <div class="row ro"><span class="k">Θέμα</span><input type="text" id="subject" readonly aria-label="Θέμα"></div>
-    <div class="row" id="r-name"><label for="name">Όνομα *</label><input id="name" autocomplete="name" required></div><p class="err" id="e-name">Συμπληρώστε το όνομά σας.</p>
-    <div class="row" id="r-org"><label for="org" id="org-l">Φορέας *</label><input id="org" autocomplete="organization"></div><p class="err" id="e-org">Συμπληρώστε την επωνυμία.</p>
-    <div class="row" id="r-email"><label for="email">Από *</label><input id="email" type="email" autocomplete="email" placeholder="το email σας" required></div><p class="err" id="e-email">Συμπληρώστε έγκυρο email.</p>
-    <div class="row" id="r-phone"><label for="phone">Τηλέφωνο</label><input id="phone" type="tel" autocomplete="tel" placeholder="προαιρετικό"></div><p class="err" id="e-phone">Μη έγκυρος αριθμός.</p>
-    <div class="row big" id="r-msg"><label for="message">Μήνυμα *</label><textarea id="message" maxlength="3000" required></textarea></div><p class="err" id="e-msg" style="margin-left:0">Γράψτε ένα σύντομο μήνυμα.</p>
-    <div class="hp" aria-hidden="true"><label for="hp">Μην συμπληρώσετε</label><input id="hp" tabindex="-1" autocomplete="off"></div>
-    <label class="chk" id="r-consent"><input type="checkbox" id="consent"><span>Συναινώ να χρησιμοποιηθούν τα στοιχεία μου μόνο για να λάβω απάντηση. Τα στοιχεία αποστέλλονται μέσω της υπηρεσίας φορμών FormSubmit στο email του City4All. Δεν ζητούμε στοιχεία πληρωμής. *</span></label>
-    <p class="err" id="e-consent" style="margin-left:0">Χρειάζεται η συγκατάθεσή σας για να σταλεί το μήνυμα.</p>
-    <div class="msg bad2" id="fail" role="alert" tabindex="-1"></div>
-    <div class="actions"><button class="btn solid" type="submit" id="send">Αποστολή</button><button class="btn" type="button" id="cancel">Ακύρωση</button></div>
-  </form>
+<!-- Info dialog -->
+<dialog id="info-dlg" aria-labelledby="info-title">
+  <div class="bar">
+    <strong id="info-title"></strong>
+    <button type="button" class="x" id="info-close" aria-label="Κλείσιμο" data-i18n-aria="closeAria">&times;</button>
+  </div>
+  <div class="dlg-body" id="info-body"></div>
 </dialog>
 
-<!-- POPUP 2: confirmation (shown ONLY after the service accepted the message) -->
-<dialog id="done" aria-labelledby="d-title">
-  <div class="bar"><strong>Το μήνυμα στάλθηκε</strong><button class="x" type="button" id="d-close" aria-label="Κλείσιμο">&times;</button></div>
-  <div class="body ok" role="status" aria-live="polite">
-    <h2 id="d-title">Ευχαριστούμε που επικοινωνήσατε με το City4All!</h2>
-    <p>Το αίτημά σας υποβλήθηκε με επιτυχία. Η ομάδα μας θα το εξετάσει και θα επικοινωνήσει μαζί σας με τα στοιχεία που δώσατε.</p>
-    <p>Για συνεργασίες επιχειρήσεων και φορέων, το επόμενο βήμα μπορεί να είναι μια συζήτηση για τις ανάγκες σας, το εύρος και τις υπηρεσίες που ίσως ταιριάζουν. Για στήριξη, θα σας εξηγήσουμε τις διαθέσιμες επιλογές.</p>
-    <p><strong>Σημείωση:</strong> η υποβολή είναι έκφραση ενδιαφέροντος και όχι ολοκληρωμένη αγορά, ενεργή συνδρομή, επιβεβαιωμένη αξιολόγηση ή πληρωμή.</p>
-    <div class="actions"><button class="btn solid" type="button" id="d-ok">Κλείσιμο</button></div>
+<!-- Success dialog -->
+<dialog id="done-dlg" aria-labelledby="done-title">
+  <div class="bar">
+    <strong id="done-bar"></strong>
+    <button type="button" class="x" id="done-close" aria-label="Κλείσιμο" data-i18n-aria="closeAria">&times;</button>
+  </div>
+  <div class="dlg-body ok">
+    <h2 id="done-title" data-i18n="doneTitle"></h2>
+    <p data-i18n="doneText"></p>
+    <p class="muted" data-i18n="doneNote"></p>
+    <div style="margin-top:1rem"><button type="button" class="btn btn--primary" id="done-ok" data-i18n="close"></button></div>
   </div>
 </dialog>
 
 <script>
-/* ===== SETTINGS: the only place to edit ===== */
-var CITY4ALL_CONTACT_EMAIL = "city4all2025@gmail.com";
-var DELIVERY_TESTED = true; /* set true after you received a real test email (see instructions) */
-/* ============================================ */
-(function(){
-"use strict";
-var $=function(i){return document.getElementById(i)};
-var PLANS={
- inclusive:{subject:"New City4All Inclusive Partners Inquiry",label:"Inclusive Partners (μικρομεσαίες επιχειρήσεις)",org:"Επιχείρηση *",msg:"Γεια σας,\n\nΕνδιαφερόμαστε για τη συνεργασία Inclusive Partners.\nΕπιχείρηση / κατηγορία:\nΠόλη:\nΤι σας ενδιαφέρει (ψηφιακό προφίλ, QR code, αξιολόγηση):\n"},
- enterprise:{subject:"New City4All Enterprise Partnership Inquiry",label:"Enterprise / Accessibility Partners",org:"Εταιρεία *",msg:"Γεια σας,\n\nΕνδιαφερόμαστε για εταιρική συνεργασία.\nΕταιρεία:\nΑριθμός και πόλεις τοποθεσιών:\nΤι σας ενδιαφέρει:\n"},
- "public":{subject:"New City4All Public Sector Inquiry",label:"Public Sector",org:"Φορέας *",msg:"Γεια σας,\n\nΖητάμε διαβούλευση για συνεργασία δημόσιου τομέα.\nΦορέας:\nΧώροι ή υπηρεσίες που αφορά:\nΧρονοδιάγραμμα / διαδικασία προμηθειών (αν υπάρχει):\n"},
- donation:{subject:"New City4All Donation Inquiry",label:"Ενδιαφέρον στήριξης (δωρεά)",org:"Φορέας",msg:"Γεια σας,\n\nΘα ήθελα να στηρίξω το City4All.\nΕνδεικτικό ποσό / είδος στήριξης (προαιρετικό):\n"}
-};
-var emailRe=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, cur=null, busy=false;
-var dlg=$("compose"), done=$("done"), form=$("form");
+/* =====================================================================
+   City4All — Partnership Configurator (EL / EN)
+   - Pricing is centralised in PRICING (edit only there).
+   - Email delivery keeps the existing FormSubmit workflow and recipient.
+   ===================================================================== */
+(function () {
+  "use strict";
 
-if(!DELIVERY_TESTED){$("untested").textContent="Η αποστολή email δεν έχει ακόμη δοκιμαστεί.";}
+  var CITY4ALL_CONTACT_EMAIL = "city4all2025@gmail.com";
 
-function bad(rowId,on){$(rowId).classList.toggle("bad",on); var n=$(rowId).nextElementSibling; if(n&&n.classList.contains("err")){n.style.display=on?"block":"none"}}
-function clearErrors(){["r-name","r-org","r-email","r-phone","r-msg"].forEach(function(r){bad(r,false)});$("e-consent").style.display="none";$("r-consent").classList.remove("bad");$("fail").className="msg bad2"}
-
-function openPlan(key){
-  cur=key; var p=PLANS[key]; clearErrors();
-  $("to").value=CITY4ALL_CONTACT_EMAIL; $("subject").value=p.subject;
-  $("org-l").textContent=p.org; $("message").value=p.msg;
-  dlg.showModal(); $("name").focus();
-}
-Array.prototype.forEach.call(document.querySelectorAll("[data-open]"),function(b){b.addEventListener("click",function(){openPlan(b.getAttribute("data-open"))})});
-function closeCompose(){if(!busy){dlg.close()}}
-$("c-close").onclick=closeCompose; $("cancel").onclick=closeCompose;
-dlg.addEventListener("cancel",function(e){if(busy){e.preventDefault()}});
-$("d-close").onclick=$("d-ok").onclick=function(){done.close()};
-
-function validate(){
-  clearErrors(); var ok=true,first=null;
-  function chk(row,good,el){if(!good){bad(row,true);ok=false;if(!first){first=el}}}
-  chk("r-name",$("name").value.trim().length>1,$("name"));
-  chk("r-org",cur==="donation"||$("org").value.trim().length>1,$("org"));
-  chk("r-email",emailRe.test($("email").value.trim()),$("email"));
-  var ph=$("phone").value.trim(); chk("r-phone",!ph||(ph.replace(/\D/g,"").length>=10&&/^[+\d\s().-]+$/.test(ph)),$("phone"));
-  chk("r-msg",$("message").value.trim().length>10,$("message"));
-  if(!$("consent").checked){$("r-consent").classList.add("bad");$("e-consent").style.display="block";ok=false;if(!first){first=$("consent")}}
-  if(first){first.focus()}
-  return ok;
-}
-
-var reason="";
-function fail(text){
-  var f=$("fail"); f.className="msg bad2 show"; f.innerHTML="";
-  f.appendChild(document.createTextNode(text+" "));
-  if(reason){var d=document.createElement("div");d.style.cssText="margin:.4rem 0;font-size:.85rem;opacity:.9";d.textContent="Τεχνική αιτία: "+reason;f.appendChild(d)}
-  var a=document.createElement("a");
-  a.href="mailto:"+CITY4ALL_CONTACT_EMAIL+"?subject="+encodeURIComponent(PLANS[cur].subject)+"&body="+encodeURIComponent($("message").value);
-  a.textContent="Ανοίξτε το δικό σας πρόγραμμα email"; f.appendChild(a); f.appendChild(document.createTextNode("."));
-  f.focus();
-}
-
-form.addEventListener("submit",function(e){
-  e.preventDefault(); if(busy){return}
-  if($("hp").value){return}
-  if(!validate()){return}
-  var p=PLANS[cur];
-  var body={
-    inquiry_type:p.label, name:$("name").value.trim(), organisation:$("org").value.trim()||"—",
-    email:$("email").value.trim(), phone:$("phone").value.trim()||"—", message:$("message").value.trim(),
-    privacy_consent:"Ναι", submitted_at_browser_time:new Date().toISOString(),
-    note:"Έκφραση ενδιαφέροντος — όχι αγορά, συνδρομή ή πληρωμή.",
-    _subject:p.subject, _template:"table", _captcha:"false"
+  var PRICING = {
+    baseMonthly: 8,              // mandatory service, first location
+    extraLocationMonthly: 8,     // each additional location (before volume)
+    wallPerLocationMonthly: 2,   // optional Wall + 360°, per location / month
+    socialMonthlyPerLocation: 2, // social media, per location / month (very low)
+    maxStandardLocations: 10,    // above this → custom proposal
+    // Volume multiplier applied to the recurring per-location amount.
+    volume: { 1: 1, 2: .96, 3: .93, 4: .91, 5: .88, 6: .86, 7: .85, 8: .84, 9: .83, 10: .82 },
+    durations: [
+      { months: 1,  discount: 0 },
+      { months: 2,  discount: 3 },
+      { months: 3,  discount: 5 },
+      { months: 6,  discount: 10 },
+      { months: 12, discount: 16.7 }
+    ]
   };
-  reason=""; busy=true; $("send").disabled=true; $("send").textContent="Αποστολή…";
-  var ctrl=typeof AbortController==="function"?new AbortController():null, t=setTimeout(function(){ctrl&&ctrl.abort()},20000);
-  fetch("https://formsubmit.co/ajax/"+encodeURIComponent(CITY4ALL_CONTACT_EMAIL),{
-    method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-    body:JSON.stringify(body),credentials:"omit",signal:ctrl?ctrl.signal:undefined
-  }).then(function(r){
-    clearTimeout(t);
-    return r.json().catch(function(){return null}).then(function(j){
-      if(!r.ok){reason="HTTP "+r.status+(j&&j.message?" — "+j.message:"");throw new Error("http")}
-      return j;
+
+  /* ------------------------------ i18n ------------------------------ */
+  var I18N = {
+    el: {
+      pageTitle: "City4All Business — Διαμορφωτής συνεργασίας",
+      eyebrow: "Συνεργασίες προσβασιμότητας",
+      title: "Σχεδιάστε τη συνεργασία σας με το City4All",
+      lead: "Επιλέξτε τοποθεσίες, υπηρεσίες και διάρκεια. Η τιμή υπολογίζεται αυτόματα και στέλνετε αίτημα συνεργασίας — χωρίς ηλεκτρονική πληρωμή.",
+      chipNoPayment: "Χωρίς ηλεκτρονική πληρωμή",
+      chipCustom: "Προσαρμοσμένη προσφορά για 10+ τοποθεσίες",
+      chipAllIn: "1 επιχείρηση με Wall + Social: €12/μήνα",
+      stepLocations: "Τοποθεσίες",
+      locHelp: "Πόσες φυσικές τοποθεσίες θέλετε να καλύψετε;",
+      locationsUnit: "τοποθεσίες",
+      locationsUnitOne: "τοποθεσία",
+      publicInfoLink: "Πώς λειτουργεί ο δημόσιος τομέας",
+      ariaLess: "Μείωση τοποθεσιών",
+      ariaMore: "Αύξηση τοποθεσιών",
+      ariaInfo: "Πληροφορίες",
+      closeAria: "Κλείσιμο",
+      volumeNote: "Έκπτωση όγκου: όσο περισσότερες τοποθεσίες, τόσο καλύτερη μέση τιμή ανά τοποθεσία.",
+      customLoc: "Για περισσότερες από 10 τοποθεσίες ετοιμάζουμε προσαρμοσμένη προσφορά.",
+      stepServices: "Υπηρεσίες",
+      svcRequiredTitle: "Έλεγχος προσβασιμότητας + Official Banner",
+      tagRequired: "Υποχρεωτικό",
+      svcRequiredDesc: "Η βάση κάθε συνεργασίας: επίσκεψη στον χώρο, καταγραφή προσβασιμότητας και επίσημη αναγνώριση City4All.",
+      svcRequiredPrice: "€8 / μήνα για 1 τοποθεσία",
+      included: "Περιλαμβάνεται",
+      alwaysIncluded: "Πάντα",
+      svcWallTitle: "Accessibility Wall + 360° Experience",
+      tagOptional: "Προαιρετικό",
+      svcWallDesc: "Παρουσία στον Τοίχο Προσβασιμότητας της City4All και 360° εικονική περιήγηση του χώρου.",
+      svcWallPrice: "+ €2 / μήνα ανά τοποθεσία",
+      svcWallHint: "Ισχύει για όλες τις τοποθεσίες",
+      addService: "Προσθήκη",
+      svcSocialTitle: "Social Media Promotion",
+      tagMonthly: "Μηνιαίο",
+      svcSocialDesc: "Κάθε μήνα νέα αυτοψία στον χώρο και νέο βίντεο/φωτογραφικό υλικό της διαδικασίας, με ανάρτηση στα κανάλια City4All.",
+      svcSocialPrice: "€2 / μήνα ανά τοποθεσία",
+      svcSocialHint: "Ανανεώνεται κάθε μήνα",
+      stepDuration: "Διάρκεια συνεργασίας",
+      durHelp: "Μεγαλύτερη διάρκεια σημαίνει μεγαλύτερη έκπτωση στη μηνιαία συνδρομή.",
+      summaryTitle: "Σύνοψη συνεργασίας",
+      monthlySection: "Μηνιαία συνδρομή",
+      baseLine: "Έλεγχος προσβασιμότητας + Banner",
+      wallLine: "Accessibility Wall + 360°",
+      volumeLine: "Έκπτωση όγκου",
+      monthlyTotal: "Μηνιαίο σύνολο",
+      originalLine: "Αρχική αξία συνδρομής",
+      durationDiscount: "Έκπτωση διάρκειας",
+      subscriptionLine: "Συνδρομή",
+      socialLine: "Social Media Promotion",
+      totalLabel: "Εκτιμώμενο σύνολο",
+      totalSub: "Περιλαμβάνει όλες τις μηνιαίες χρεώσεις",
+      perMonth: "/ μήνα",
+      monthsUnit: "μήνες",
+      cta: "Ζητήστε πρόταση συνεργασίας",
+      ctaCustom: "Ζητήστε προσαρμοσμένη προσφορά",
+      fine: "Η υποβολή είναι αίτημα συνεργασίας, όχι αγορά, συνδρομή ή πληρωμή.",
+      customTitle: "Προσαρμοσμένη προσφορά",
+      customText: "Με αυτές τις επιλογές θα ετοιμάσουμε πρόταση και θα επικοινωνήσουμε μαζί σας.",
+      publicText: "Για δημόσιους φορείς η τιμολόγηση γίνεται πάντα με προσαρμοσμένη προσφορά.",
+      stepDetails: "Στοιχεία επικοινωνίας",
+      fBusiness: "Επωνυμία επιχείρησης / φορέα *",
+      fContact: "Υπεύθυνος επικοινωνίας *",
+      fEmail: "Email *",
+      fPhone: "Τηλέφωνο (προαιρετικό)",
+      fSector: "Κλάδος",
+      fNotes: "Σημειώσεις (προαιρετικά)",
+      secRetail: "Λιανικό εμπόριο",
+      secFood: "Εστίαση / καφέ",
+      secHospitality: "Φιλοξενία / τουρισμός",
+      secHealth: "Υγεία",
+      secEducation: "Εκπαίδευση",
+      secCulture: "Πολιτισμός",
+      secServices: "Υπηρεσίες",
+      secTech: "Τεχνολογία",
+      secOther: "Άλλο",
+      secPublic: "Δημόσιος τομέας / Φορέας",
+      consent: "Συναινώ να χρησιμοποιηθούν τα στοιχεία μου μόνο για να λάβω απάντηση. Τα στοιχεία αποστέλλονται μέσω της υπηρεσίας FormSubmit στο email του City4All. Δεν ζητούμε στοιχεία πληρωμής. *",
+      errRequired: "Συμπληρώστε αυτό το πεδίο.",
+      errEmail: "Συμπληρώστε έγκυρο email.",
+      errPhone: "Μη έγκυρος αριθμός τηλεφώνου.",
+      errConsent: "Χρειάζεται η συγκατάθεσή σας για να σταλεί το αίτημα.",
+      sending: "Αποστολή…",
+      sendFail: "Το αίτημα ΔΕΝ στάλθηκε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά. Εναλλακτικά:",
+      mailto: "Ανοίξτε το email σας",
+      doneBar: "Το αίτημα στάλθηκε",
+      doneTitle: "Ευχαριστούμε!",
+      doneText: "Το αίτημα συνεργασίας υποβλήθηκε με επιτυχία. Η ομάδα του City4All θα το εξετάσει και θα επικοινωνήσει μαζί σας.",
+      doneNote: "Η υποβολή είναι έκφραση ενδιαφέροντος και όχι αγορά, ενεργή συνδρομή ή πληρωμή.",
+      close: "Κλείσιμο",
+      infoWhat: "Τι είναι",
+      infoIncludes: "Τι περιλαμβάνει",
+      infoValue: "Αξία για την επιχείρηση",
+      statusRequired: "Υποχρεωτικό",
+      statusOptional: "Προαιρετικό",
+      statusInfo: "Πληροφορία",
+      emailSubject: "Νέο αίτημα συνεργασίας City4All",
+      emailIntro: "Νέο αίτημα συνεργασίας από τον Διαμορφωτή Συνεργασίας.",
+      eBusiness: "Επωνυμία",
+      eContact: "Υπεύθυνος",
+      eEmail: "Email",
+      ePhone: "Τηλέφωνο",
+      eSector: "Κλάδος",
+      eLocations: "Τοποθεσίες",
+      eServices: "Υπηρεσίες",
+      eDuration: "Διάρκεια",
+      ePricing: "Υπολογισμός",
+      eNotes: "Σημειώσεις",
+      eLang: "Γλώσσα",
+      eNoNotes: "—",
+      info: {
+        accessibility: {
+          title: "Έλεγχος προσβασιμότητας + Official Banner",
+          status: "required",
+          what: "Η υποχρεωτική βάση κάθε συνεργασίας City4All: μια επίσκεψη στον χώρο σας και η επίσημη αναγνώριση της επιχείρησης ως προσβάσιμου συνεργάτη.",
+          includes: ["Επίσκεψη και αυτοψία στον χώρο από την ομάδα City4All", "Φωτογράφιση και τεκμηρίωση χαρακτηριστικών προσβασιμότητας", "Καταγραφή και επαλήθευση πληροφοριών προσβασιμότητας", "Επίσημο banner / σήμα συνεργάτη City4All"],
+          value: "Δημιουργεί αξιόπιστη, επαληθευμένη πληροφορία για τον χώρο σας και σας ξεχωρίζει ως επιχείρηση που επενδύει στην προσβασιμότητα."
+        },
+        wall: {
+          title: "Accessibility Wall + 360° Experience",
+          status: "optional",
+          what: "Η ψηφιακή παρουσία της επιχείρησής σας στην City4All: μια κάρτα στον Τοίχο Προσβασιμότητας και μια 360° εικονική περιήγηση του χώρου.",
+          includes: ["Καταχώριση στον Τοίχο Προσβασιμότητας της City4All", "360° εικονική παρουσίαση του χώρου", "Διαδραστική περιήγηση για επισκέπτες", "Πληροφορίες προσβασιμότητας μέσα στην εμπειρία"],
+          value: "Οι επισκέπτες γνωρίζουν τον χώρο πριν έρθουν, μειώνοντας την αβεβαιότητα και βελτιώνοντας την εμπειρία πελατών με αναπηρία."
+        },
+        social: {
+          title: "Social Media Promotion",
+          status: "optional",
+          what: "Μηνιαία υπηρεσία: κάθε μήνα η ομάδα City4All επισκέπτεται τον χώρο, κάνει νέα αυτοψία και δημιουργεί νέο βίντεο και φωτογραφικό υλικό της διαδικασίας, το οποίο δημοσιεύεται στα επίσημα κανάλια μας.",
+          includes: ["Μηνιαία αυτοψία και τεκμηρίωση της επίσκεψης", "Νέο βίντεο και φωτογραφικό υλικό κάθε μήνα", "Ανάρτηση στα επίσημα κανάλια City4All", "Συνεχής προβολή σε κοινότητα, πελάτες, συνεργάτες και φορείς"],
+          value: "Συνεχής, φρέσκια προβολή κάθε μήνα με πολύ χαμηλό μηνιαίο κόστος."
+        },
+        locations: {
+          title: "Τοποθεσίες & έκπτωση όγκου",
+          status: "info",
+          what: "Επιλέγετε πόσες φυσικές τοποθεσίες θέλετε να καλύψει η συνεργασία. Η τιμή δεν πολλαπλασιάζεται απλά· εφαρμόζεται κλιμακωτή έκπτωση όγκου.",
+          includes: ["Έως 10 τοποθεσίες με τυπική τιμολόγηση", "Κλιμακωτή έκπτωση όγκου ανά πλήθος τοποθεσιών", "Για 11+ τοποθεσίες: προσαρμοσμένη προσφορά"],
+          value: "Μεγαλύτερα δίκτυα πληρώνουν καλύτερη μέση τιμή ανά τοποθεσία, χωρίς κρυφές χρεώσεις."
+        },
+        duration: {
+          title: "Διάρκεια & έκπτωση",
+          status: "info",
+          what: "Η διάρκεια της συνεργασίας επηρεάζει την έκπτωση στη μηνιαία συνδρομή. Η έκπτωση εφαρμόζεται μόνο στο επαναλαμβανόμενο ποσό, όχι στις χρεώσεις μία φοράς.",
+          includes: ["1 μήνας: 0%", "3 μήνες: 5%", "6 μήνες: 10%", "12 μήνες: 16,7%"],
+          value: "Όσο μεγαλύτερη η δέσμευση, τόσο χαμηλότερο το συνολικό κόστος της συνδρομής."
+        },
+        pricing: {
+          title: "Πώς υπολογίζεται η τιμή",
+          status: "info",
+          what: "Η εκτίμηση συνδυάζει την υποχρεωτική υπηρεσία, τις προαιρετικές υπηρεσίες, την έκπτωση όγκου και την έκπτωση διάρκειας. Όλες οι υπηρεσίες χρεώνονται μηνιαία.",
+          includes: ["Μηνιαία συνδρομή × μήνες", "Έκπτωση όγκου στις τοποθεσίες", "Έκπτωση διάρκειας μόνο στη συνδρομή", "Καμία εφάπαξ χρέωση"],
+          value: "Βλέπετε καθαρά τι πληρώνετε και γιατί· καμία ηλεκτρονική πληρωμή, μόνο αίτημα συνεργασίας."
+        },
+        public: {
+          title: "Δημόσιος τομέας / Φορείς",
+          status: "info",
+          what: "Για δήμους, περιφέρειες, υπουργεία και άλλους φορείς δεν εφαρμόζεται η τυπική τιμολόγηση ιδιωτικών επιχειρήσεων.",
+          includes: ["Προσαρμοσμένη πρόταση με βάση τις ανάγκες και τις τοποθεσίες", "Δυνατότητα επιλογής σχετικών υπηρεσιών", "Αποστολή πλήρους αιτήματος στην ομάδα City4All"],
+          value: "Προσαρμόζουμε το εύρος και τη διαδικασία στις ανάγκες και τις προμήθειες του φορέα σας."
+        }
+      }
+    },
+
+    en: {
+      pageTitle: "City4All Business — Partnership Configurator",
+      eyebrow: "Accessibility partnerships",
+      title: "Design your City4All partnership",
+      lead: "Choose locations, services and duration. The price updates instantly and you send a partnership request — no online payment.",
+      chipNoPayment: "No online payment",
+      chipCustom: "Custom proposal for 10+ locations",
+      chipAllIn: "1 business with Wall + Social: €12/month",
+      stepLocations: "Locations",
+      locHelp: "How many physical locations should the partnership cover?",
+      locationsUnit: "locations",
+      locationsUnitOne: "location",
+      publicInfoLink: "How public-sector partnerships work",
+      ariaLess: "Fewer locations",
+      ariaMore: "More locations",
+      ariaInfo: "Information",
+      closeAria: "Close",
+      volumeNote: "Volume pricing: the more locations, the better the average price per location.",
+      customLoc: "For more than 10 locations we prepare a custom proposal.",
+      stepServices: "Services",
+      svcRequiredTitle: "Accessibility Check + Official Banner",
+      tagRequired: "Required",
+      svcRequiredDesc: "The foundation of every partnership: an on-site visit, accessibility documentation and official City4All recognition.",
+      svcRequiredPrice: "€8 / month for 1 location",
+      included: "Included",
+      alwaysIncluded: "Always",
+      svcWallTitle: "Accessibility Wall + 360° Experience",
+      tagOptional: "Optional",
+      svcWallDesc: "A presence on the City4All Accessibility Wall plus a 360° virtual tour of your space.",
+      svcWallPrice: "+ €2 / month per location",
+      svcWallHint: "Applies to all locations",
+      addService: "Add",
+      svcSocialTitle: "Social Media Promotion",
+      tagMonthly: "Monthly",
+      svcSocialDesc: "Every month a new on-site visit plus fresh video and photo content of the process, published on City4All channels.",
+      svcSocialPrice: "€2 / month per location",
+      svcSocialHint: "Renews monthly",
+      stepDuration: "Partnership duration",
+      durHelp: "Longer duration means a bigger discount on the monthly subscription.",
+      summaryTitle: "Partnership summary",
+      monthlySection: "Monthly subscription",
+      baseLine: "Accessibility Check + Banner",
+      wallLine: "Accessibility Wall + 360°",
+      volumeLine: "Volume discount",
+      monthlyTotal: "Monthly total",
+      originalLine: "Original subscription value",
+      durationDiscount: "Duration discount",
+      subscriptionLine: "{n}-month subscription",
+      socialLine: "Social Media Promotion",
+      totalLabel: "Estimated total",
+      totalSub: "Includes all monthly charges",
+      perMonth: "/ month",
+      monthsUnit: "months",
+      cta: "Request partnership proposal",
+      ctaCustom: "Request a custom proposal",
+      fine: "Submitting is a partnership request, not a purchase, subscription or payment.",
+      customTitle: "Custom proposal",
+      customText: "We will prepare a proposal based on these choices and contact you.",
+      publicText: "Public-sector organisations are always quoted with a custom proposal.",
+      stepDetails: "Contact details",
+      fBusiness: "Business / organisation name *",
+      fContact: "Contact person *",
+      fEmail: "Email *",
+      fPhone: "Phone (optional)",
+      fSector: "Sector",
+      fNotes: "Notes (optional)",
+      secRetail: "Retail",
+      secFood: "Food & beverage",
+      secHospitality: "Hospitality & tourism",
+      secHealth: "Health",
+      secEducation: "Education",
+      secCulture: "Culture",
+      secServices: "Services",
+      secTech: "Technology",
+      secOther: "Other",
+      secPublic: "Public sector / Institution",
+      consent: "I consent to my details being used only to receive a reply. Details are sent via FormSubmit to the City4All email. We never ask for payment details. *",
+      errRequired: "Please fill in this field.",
+      errEmail: "Please enter a valid email address.",
+      errPhone: "Invalid phone number.",
+      errConsent: "Your consent is required to send the request.",
+      sending: "Sending…",
+      sendFail: "The request was NOT sent. Check your connection and try again. Alternatively:",
+      mailto: "Open your email app",
+      doneBar: "Request sent",
+      doneTitle: "Thank you!",
+      doneText: "Your partnership request was submitted successfully. The City4All team will review it and get back to you.",
+      doneNote: "This is an expression of interest, not a purchase, active subscription or payment.",
+      close: "Close",
+      infoWhat: "What it is",
+      infoIncludes: "What it includes",
+      infoValue: "Value for the business",
+      statusRequired: "Required",
+      statusOptional: "Optional",
+      statusInfo: "Information",
+      emailSubject: "New City4All partnership request",
+      emailIntro: "New partnership request from the Partnership Configurator.",
+      eBusiness: "Business",
+      eContact: "Contact",
+      eEmail: "Email",
+      ePhone: "Phone",
+      eSector: "Sector",
+      eLocations: "Locations",
+      eServices: "Services",
+      eDuration: "Duration",
+      ePricing: "Pricing",
+      eNotes: "Notes",
+      eLang: "Language",
+      eNoNotes: "—",
+      info: {
+        accessibility: {
+          title: "Accessibility Check + Official Banner",
+          status: "required",
+          what: "The mandatory foundation of every City4All partnership: a visit to your premises and official recognition as an accessible partner.",
+          includes: ["On-site visit and assessment by the City4All team", "Photography and documentation of accessibility features", "Recording and verification of accessibility information", "Official City4All partner banner / badge"],
+          value: "Creates trustworthy, verified information about your space and positions you as a business that invests in accessibility."
+        },
+        wall: {
+          title: "Accessibility Wall + 360° Experience",
+          status: "optional",
+          what: "Your digital presence on City4All: a card on the Accessibility Wall and a 360° virtual tour of your space.",
+          includes: ["Listing on the City4All Accessibility Wall", "360° virtual presentation of the space", "Interactive exploration for visitors", "Accessibility information inside the experience"],
+          value: "Visitors understand the space before arriving, reducing uncertainty and improving the experience for customers with disabilities."
+        },
+        social: {
+          title: "Social Media Promotion",
+          status: "optional",
+          what: "A monthly service: every month the City4All team visits the premises, performs a new assessment and produces new video and photo content of the process, published on our official channels.",
+          includes: ["Monthly on-site visit and documentation", "New video and photo content every month", "Publishing on official City4All channels", "Ongoing visibility with community, customers, partners and institutions"],
+          value: "Continuous, fresh visibility every month at a very low monthly cost."
+        },
+        locations: {
+          title: "Locations & volume pricing",
+          status: "info",
+          what: "Choose how many physical locations the partnership should cover. The price is not a simple multiplication: a progressive volume discount applies.",
+          includes: ["Up to 10 locations with standard pricing", "Progressive volume discount by location count", "11+ locations: custom proposal"],
+          value: "Larger networks get a better average price per location, with no hidden fees."
+        },
+        duration: {
+          title: "Duration & discount",
+          status: "info",
+          what: "The partnership duration affects the discount on the monthly subscription. The discount applies only to recurring charges, not one-time services.",
+          includes: ["1 month: 0%", "3 months: 5%", "6 months: 10%", "12 months: 16.7%"],
+          value: "The longer the commitment, the lower the total subscription cost."
+        },
+        pricing: {
+          title: "How the price is calculated",
+          status: "info",
+          what: "The estimate combines the mandatory service, optional services, volume discount and duration discount. All services are billed monthly.",
+          includes: ["Monthly subscription × months", "Volume discount on locations", "Duration discount on the subscription only", "No one-time charges"],
+          value: "You see exactly what you pay and why — no online payment, just a partnership request."
+        },
+        public: {
+          title: "Public sector / Institutions",
+          status: "info",
+          what: "Municipalities, regions, ministries and other institutions are not priced with the standard private-business model.",
+          includes: ["Custom proposal based on needs and locations", "Relevant services can still be selected", "Full inquiry sent to the City4All team"],
+          value: "We adapt scope and process to your organisation's needs and procurement rules."
+        }
+      }
+    }
+  };
+
+  /* ------------------------------ State ------------------------------ */
+  var state = {
+    lang: "el",
+    locations: 1,
+    duration: 1,
+    sector: "retail"
+  };
+  var MIN_LOC = 1, MAX_LOC = 20;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  function t(key, vars) {
+    var pack = I18N[state.lang] || I18N.el;
+    var value = pack[key];
+    if (value == null) value = I18N.el[key] || key;
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        value = String(value).replace(new RegExp("\\{" + k + "\\}", "g"), vars[k]);
+      });
+    }
+    return value;
+  }
+
+  function locale() { return state.lang === "el" ? "el-GR" : "en-GB"; }
+
+  function money(value) {
+    try {
+      return new Intl.NumberFormat(locale(), { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+    } catch (e) {
+      return "€" + Number(value).toFixed(2);
+    }
+  }
+
+  function percent(value) {
+    try {
+      return new Intl.NumberFormat(locale(), { maximumFractionDigits: 1 }).format(value) + "%";
+    } catch (e) {
+      return value + "%";
+    }
+  }
+
+  function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+
+  function monthsLabel(n) {
+    if (state.lang === "en") return n === 1 ? "1 month" : n + " months";
+    return n === 1 ? "1 μήνας" : n + " μήνες";
+  }
+
+  function subscriptionLabel(n) {
+    if (state.lang === "en") return n === 1 ? "1-month subscription" : n + "-month subscription";
+    return n === 1 ? "Συνδρομή 1 μήνα" : "Συνδρομή " + n + " μηνών";
+  }
+
+  /* --------------------------- Pricing model --------------------------- */
+  function volumeMultiplier(n) {
+    return PRICING.volume[n] != null ? PRICING.volume[n] : 1;
+  }
+
+  function durationDiscount(months) {
+    for (var i = 0; i < PRICING.durations.length; i++) {
+      if (PRICING.durations[i].months === months) return PRICING.durations[i].discount;
+    }
+    return 0;
+  }
+
+  function isPublic() { return state.sector === "public"; }
+  function isCustom() { return isPublic() || state.locations > PRICING.maxStandardLocations; }
+
+  function calculate() {
+    var n = state.locations;
+    var months = state.duration;
+    var wall = $("svc-wall").checked;
+    var social = $("svc-social").checked;
+    var mult = volumeMultiplier(n);
+
+    var coreRaw = round2(PRICING.baseMonthly + Math.max(0, n - 1) * PRICING.extraLocationMonthly);
+    var wallRaw = wall ? round2(PRICING.wallPerLocationMonthly * n) : 0;
+    // Social Media is now a monthly service: every month there is a new on-site
+    // inspection and new video content, so it is part of the recurring amount.
+    var socialRaw = social ? round2(PRICING.socialMonthlyPerLocation * n) : 0;
+    var rawMonthly = round2(coreRaw + wallRaw + socialRaw);
+    var volumeSaving = isCustom() ? 0 : round2(rawMonthly * (1 - mult));
+    var monthly = round2(rawMonthly - volumeSaving);
+    var recurringRaw = round2(monthly * months);
+    var discountPct = durationDiscount(months);
+    var discountAmount = round2(recurringRaw * discountPct / 100);
+    var subscription = round2(recurringRaw - discountAmount);
+    var total = subscription;
+
+    return {
+      custom: isCustom(), publicSector: isPublic(), locations: n, months: months,
+      wall: wall, social: social, multiplier: mult,
+      coreRaw: coreRaw, wallRaw: wallRaw, socialRaw: socialRaw, rawMonthly: rawMonthly,
+      volumeSaving: volumeSaving, monthly: monthly,
+      recurringRaw: recurringRaw, discountPct: discountPct, discountAmount: discountAmount,
+      subscription: subscription, total: total
+    };
+  }
+
+  /* ----------------------------- Rendering ----------------------------- */
+  function addLine(parent, label, value, cls) {
+    var row = document.createElement("div");
+    row.className = "sline" + (cls ? " " + cls : "");
+    var a = document.createElement("span");
+    a.textContent = label;
+    var b = document.createElement("b");
+    b.textContent = value;
+    row.appendChild(a);
+    row.appendChild(b);
+    parent.appendChild(row);
+    return row;
+  }
+
+  function addHead(parent, label) {
+    var row = document.createElement("div");
+    row.className = "sline sline--head";
+    row.textContent = label;
+    parent.appendChild(row);
+  }
+
+  function serviceNames(c) {
+    var names = [t("svcRequiredTitle")];
+    if (c.wall) names.push(t("svcWallTitle"));
+    if (c.social) names.push(t("svcSocialTitle"));
+    return names;
+  }
+
+  function render() {
+    var c = calculate();
+    var body = $("sum-body");
+    body.replaceChildren();
+
+    $("loc-value").textContent = String(state.locations);
+    $("loc-unit").textContent = state.locations === 1 ? t("locationsUnitOne") : t("locationsUnit");
+    $("loc-minus").disabled = state.locations <= MIN_LOC;
+    $("loc-plus").disabled = state.locations >= MAX_LOC;
+    $("public-info").hidden = !isPublic();
+
+    var note = $("loc-note");
+    note.className = "note" + (state.locations > PRICING.maxStandardLocations ? " is-warn" : "");
+    if (isPublic()) {
+      note.textContent = t("publicText");
+    } else if (state.locations > PRICING.maxStandardLocations) {
+      note.textContent = t("customLoc");
+    } else {
+      note.textContent = t("volumeNote");
+    }
+
+    if (c.custom) {
+      var box = document.createElement("div");
+      box.className = "custom-box";
+      var strong = document.createElement("strong");
+      strong.textContent = t("customTitle");
+      var p = document.createElement("p");
+      p.textContent = t("customText");
+      box.appendChild(strong);
+      box.appendChild(p);
+      body.appendChild(box);
+
+      var svcList = document.createElement("ul");
+      svcList.style.cssText = "margin:.4rem 0 .6rem;padding-left:1.1rem;font-size:.88rem;color:var(--muted)";
+      serviceNames(c).forEach(function (name) {
+        var li = document.createElement("li");
+        li.textContent = name;
+        svcList.appendChild(li);
+      });
+      body.appendChild(svcList);
+      addLine(body, t("eLocations"), String(c.locations));
+      addLine(body, t("eDuration"), monthsLabel(c.months));
+
+      $("total-label").textContent = t("customTitle");
+      $("total-amount").textContent = "—";
+      $("total-amount").style.fontSize = "";
+      $("total-sub").textContent = t("customText");
+      $("submit-btn").textContent = t("ctaCustom");
+    } else {
+      addHead(body, t("monthlySection"));
+      addLine(body, t("baseLine"), money(c.coreRaw) + " " + t("perMonth"));
+      if (c.wallRaw > 0) addLine(body, t("wallLine"), money(c.wallRaw) + " " + t("perMonth"));
+      if (c.socialRaw > 0) addLine(body, t("socialLine") + " × " + c.locations, money(c.socialRaw) + " " + t("perMonth"));
+      if (c.volumeSaving > 0) addLine(body, t("volumeLine"), "− " + money(c.volumeSaving) + " " + t("perMonth"), "sline--disc");
+      addLine(body, t("monthlyTotal"), money(c.monthly) + " " + t("perMonth"), "sline--sub");
+
+      if (c.discountAmount > 0) {
+        addHead(body, t("originalLine"));
+        addLine(body, monthsLabel(c.months), money(c.recurringRaw));
+        addLine(body, t("durationDiscount") + " · " + percent(c.discountPct), "− " + money(c.discountAmount), "sline--disc");
+        addLine(body, subscriptionLabel(c.months), money(c.subscription), "sline--sub");
+      } else {
+        addLine(body, subscriptionLabel(c.months), money(c.subscription), "sline--sub");
+      }
+
+      $("total-label").textContent = t("totalLabel");
+      $("total-amount").textContent = money(c.total);
+      $("total-amount").style.fontSize = "";
+      $("total-sub").textContent = t("totalSub");
+      $("submit-btn").textContent = t("cta");
+    }
+  }
+
+  function renderDurations() {
+    var host = $("durations");
+    host.replaceChildren();
+    PRICING.durations.forEach(function (d) {
+      var label = document.createElement("label");
+      label.className = "dur";
+
+      var input = document.createElement("input");
+      input.type = "radio";
+      input.name = "duration";
+      input.value = String(d.months);
+      input.checked = d.months === state.duration;
+      input.addEventListener("change", function () {
+        state.duration = Number(input.value);
+        $$(".dur", host).forEach(function (el) {
+          var r = el.querySelector("input");
+          el.classList.toggle("is-checked", !!(r && r.checked));
+        });
+        render();
+      });
+      label.classList.toggle("is-checked", input.checked);
+
+      var inner = document.createElement("span");
+      inner.className = "dur-in";
+
+      var strong = document.createElement("strong");
+      strong.textContent = String(d.months);
+
+      var unit = document.createElement("span");
+      unit.textContent = d.months === 1 ? (state.lang === "el" ? "μήνας" : "month") : (state.lang === "el" ? "μήνες" : "months");
+
+      var badge = document.createElement("em");
+      badge.textContent = d.discount > 0 ? "−" + percent(d.discount) : percent(0);
+      if (d.discount === 0) badge.className = "is-zero";
+
+      inner.appendChild(strong);
+      inner.appendChild(unit);
+      inner.appendChild(badge);
+      label.appendChild(input);
+      label.appendChild(inner);
+      host.appendChild(label);
     });
-  }).then(function(d){
-    /* Success ONLY if the service explicitly confirms. */
-    if(!d||!(d.success===true||d.success==="true")){reason=(d&&d.message)?d.message:"η υπηρεσία δεν επιβεβαίωσε την παραλαβή";throw new Error("not confirmed")}
-    form.reset(); dlg.close(); done.showModal(); $("d-ok").focus();
-  }).catch(function(e){
-    clearTimeout(t);
-    if(!reason){reason=(location.protocol==="file:")?"η σελίδα ανοίχτηκε από τον υπολογιστή σας (file://). Η υπηρεσία δουλεύει μόνο όταν η σελίδα είναι ανεβασμένη σε ιστότοπο (π.χ. GitHub Pages).":"αδυναμία σύνδεσης με την υπηρεσία"}
-    fail("Το μήνυμα ΔΕΝ στάλθηκε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά. Τα στοιχεία σας έχουν διατηρηθεί. Εναλλακτικά:");
-  }).then(function(){busy=false;$("send").disabled=false;$("send").textContent="Αποστολή"});
-});
+  }
+
+  /* ----------------------------- Info dialog ---------------------------- */
+  var currentInfo = null;
+  var infoDlg = $("info-dlg");
+
+  function renderInfo(key) {
+    var pack = I18N[state.lang].info[key];
+    if (!pack) return;
+    $("info-title").textContent = pack.title;
+    var body = $("info-body");
+    body.replaceChildren();
+
+    var status = document.createElement("span");
+    status.className = "status-pill" + (pack.status === "required" ? " is-req" : "");
+    status.textContent = pack.status === "required" ? t("statusRequired") : pack.status === "optional" ? t("statusOptional") : t("statusInfo");
+    body.appendChild(status);
+
+    function section(title, text) {
+      var h = document.createElement("h3");
+      h.textContent = title;
+      body.appendChild(h);
+      if (Array.isArray(text)) {
+        var ul = document.createElement("ul");
+        text.forEach(function (item) {
+          var li = document.createElement("li");
+          li.textContent = item;
+          ul.appendChild(li);
+        });
+        body.appendChild(ul);
+      } else {
+        var p = document.createElement("p");
+        p.textContent = text;
+        body.appendChild(p);
+      }
+    }
+
+    section(t("infoWhat"), pack.what);
+    section(t("infoIncludes"), pack.includes);
+    section(t("infoValue"), pack.value);
+  }
+
+  function openInfo(key) {
+    currentInfo = key;
+    renderInfo(key);
+    infoDlg.showModal();
+    $("info-close").focus();
+  }
+
+  $$("[data-info]").forEach(function (btn) {
+    btn.addEventListener("click", function () { openInfo(btn.getAttribute("data-info")); });
+  });
+  $("info-close").addEventListener("click", function () { infoDlg.close(); });
+
+  /* ------------------------------- Language ---------------------------- */
+  function applyLang(lang) {
+    if (!I18N[lang]) lang = "el";
+    state.lang = lang;
+    try { localStorage.setItem("city4all.lang", lang); } catch (e) { /* ignore */ }
+
+    document.documentElement.lang = lang;
+    document.title = t("pageTitle");
+
+    $$("[data-i18n]").forEach(function (el) {
+      el.textContent = t(el.getAttribute("data-i18n"));
+    });
+    $$("[data-i18n-aria]").forEach(function (el) {
+      el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria")));
+    });
+
+    $$("[data-lang]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
+    });
+
+    renderDurations();
+    render();
+
+    if (infoDlg.open && currentInfo) renderInfo(currentInfo);
+  }
+
+  $$("[data-lang]").forEach(function (btn) {
+    btn.addEventListener("click", function () { applyLang(btn.getAttribute("data-lang")); });
+  });
+
+  /* ------------------------------ Controls ----------------------------- */
+  $("loc-minus").addEventListener("click", function () {
+    state.locations = Math.max(MIN_LOC, state.locations - 1);
+    render();
+  });
+  $("loc-plus").addEventListener("click", function () {
+    state.locations = Math.min(MAX_LOC, state.locations + 1);
+    render();
+  });
+  $("svc-wall").addEventListener("change", render);
+  $("svc-social").addEventListener("change", render);
+  $("f-sector").addEventListener("change", function () {
+    state.sector = $("f-sector").value;
+    render();
+  });
+
+  /* ------------------------------ Validation --------------------------- */
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function setInvalid(fieldId, errorId, isInvalid, message) {
+    var field = $(fieldId).closest(".field");
+    if (field) field.classList.toggle("invalid", isInvalid);
+    if (errorId) {
+      var err = $(errorId);
+      err.textContent = message || "";
+      err.style.display = isInvalid ? "block" : "none";
+    }
+  }
+
+  function validate() {
+    var ok = true;
+    var first = null;
+
+    var business = $("f-business").value.trim();
+    if (business.length < 2) { setInvalid("f-business", "e-business", true, t("errRequired")); ok = false; first = first || $("f-business"); }
+    else setInvalid("f-business", "e-business", false);
+
+    var contact = $("f-contact").value.trim();
+    if (contact.length < 2) { setInvalid("f-contact", "e-contact", true, t("errRequired")); ok = false; first = first || $("f-contact"); }
+    else setInvalid("f-contact", "e-contact", false);
+
+    var email = $("f-email").value.trim();
+    if (!EMAIL_RE.test(email)) { setInvalid("f-email", "e-email", true, t("errEmail")); ok = false; first = first || $("f-email"); }
+    else setInvalid("f-email", "e-email", false);
+
+    var phone = $("f-phone").value.trim();
+    if (phone && !(phone.replace(/\D/g, "").length >= 10 && /^[+\d\s().-]+$/.test(phone))) {
+      setInvalid("f-phone", "e-phone", true, t("errPhone")); ok = false; first = first || $("f-phone");
+    } else setInvalid("f-phone", "e-phone", false);
+
+    var consent = $("f-consent");
+    var consentWrap = $("consent-wrap");
+    consentWrap.classList.toggle("invalid", !consent.checked);
+    $("e-consent").style.display = consent.checked ? "none" : "block";
+    $("e-consent").textContent = t("errConsent");
+    if (!consent.checked) { ok = false; first = first || consent; }
+
+    if (first) first.focus();
+    return ok;
+  }
+
+  /* -------------------------------- Email ------------------------------ */
+  function summaryLines(c, notes) {
+    var sectorSelect = $("f-sector");
+    var sectorLabel = sectorSelect.options[sectorSelect.selectedIndex] ? sectorSelect.options[sectorSelect.selectedIndex].textContent : state.sector;
+    var lines = [];
+    lines.push(t("emailIntro"));
+    lines.push("");
+    lines.push(t("eBusiness") + ": " + $("f-business").value.trim());
+    lines.push(t("eContact") + ": " + $("f-contact").value.trim());
+    lines.push(t("eEmail") + ": " + $("f-email").value.trim());
+    lines.push(t("ePhone") + ": " + ($("f-phone").value.trim() || "—"));
+    lines.push(t("eSector") + ": " + sectorLabel);
+    lines.push(t("eLocations") + ": " + c.locations);
+    lines.push(t("eServices") + ": " + serviceNames(c).join(", "));
+    lines.push(t("eDuration") + ": " + monthsLabel(c.months));
+    lines.push("");
+    lines.push(t("ePricing") + ":");
+    if (c.custom) {
+      lines.push("• " + t("customTitle") + (c.publicSector ? " (" + t("secPublic") + ")" : ""));
+      lines.push("• " + t("customText"));
+    } else {
+      lines.push("• " + t("baseLine") + ": " + money(c.coreRaw) + " " + t("perMonth"));
+      if (c.wallRaw > 0) lines.push("• " + t("wallLine") + ": " + money(c.wallRaw) + " " + t("perMonth"));
+      if (c.socialRaw > 0) lines.push("• " + t("socialLine") + " × " + c.locations + ": " + money(c.socialRaw) + " " + t("perMonth"));
+      if (c.volumeSaving > 0) lines.push("• " + t("volumeLine") + ": −" + money(c.volumeSaving) + " " + t("perMonth"));
+      lines.push("• " + t("monthlyTotal") + ": " + money(c.monthly) + " " + t("perMonth"));
+      lines.push("• " + t("originalLine") + " (" + monthsLabel(c.months) + "): " + money(c.recurringRaw));
+      lines.push("• " + t("durationDiscount") + " (" + percent(c.discountPct) + "): −" + money(c.discountAmount));
+      lines.push("• " + subscriptionLabel(c.months) + ": " + money(c.subscription));
+      lines.push("• " + t("totalLabel") + ": " + money(c.total));
+    }
+    lines.push("");
+    lines.push(t("eNotes") + ": " + (notes || t("eNoNotes")));
+    return lines;
+  }
+
+  var busy = false;
+
+  function showError(message, c) {
+    var alertBox = $("form-alert");
+    alertBox.replaceChildren();
+    alertBox.appendChild(document.createTextNode(message + " "));
+    var mail = document.createElement("a");
+    var subject = t("emailSubject") + " — " + $("f-business").value.trim();
+    var body = summaryLines(c, $("f-notes").value.trim()).join("\n");
+    mail.href = "mailto:" + CITY4ALL_CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    mail.textContent = t("mailto");
+    alertBox.appendChild(mail);
+    alertBox.appendChild(document.createTextNode("."));
+    alertBox.classList.add("show");
+    alertBox.focus();
+  }
+
+  function submit() {
+    if (busy) return;
+    $("form-alert").classList.remove("show");
+    if (!$("hp-field").value && !validate()) return;
+
+    var c = calculate();
+    var notes = $("f-notes").value.trim();
+    var sectorSelect = $("f-sector");
+    var sectorLabel = sectorSelect.options[sectorSelect.selectedIndex] ? sectorSelect.options[sectorSelect.selectedIndex].textContent : state.sector;
+    var payload = {
+      inquiry_type: "Partnership Configurator",
+      language: state.lang === "el" ? "Ελληνικά" : "English",
+      business_name: $("f-business").value.trim(),
+      contact_name: $("f-contact").value.trim(),
+      email: $("f-email").value.trim(),
+      phone: $("f-phone").value.trim() || "—",
+      sector: sectorLabel,
+      locations: c.locations,
+      services: serviceNames(c).join(", "),
+      duration_months: c.months,
+      pricing_model: c.custom ? "Custom proposal" : "Standard",
+      monthly_subscription: c.custom ? "—" : money(c.monthly),
+      duration_discount: c.custom ? "—" : percent(c.discountPct),
+      subscription_total: c.custom ? "—" : money(c.subscription),
+      social_media_monthly: c.custom ? "—" : money(c.socialRaw),
+      estimated_total: c.custom ? "—" : money(c.total),
+      notes: notes || "—",
+      configuration_summary: summaryLines(c, notes).join("\n"),
+      privacy_consent: "Yes",
+      submitted_at: new Date().toISOString(),
+      _replyto: $("f-email").value.trim(),
+      _subject: t("emailSubject") + " — " + $("f-business").value.trim(),
+      _template: "table",
+      _captcha: "false"
+    };
+
+    busy = true;
+    var btn = $("submit-btn");
+    btn.disabled = true;
+    btn.textContent = t("sending");
+
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 20000);
+
+    fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CITY4ALL_CONTACT_EMAIL), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload),
+      credentials: "omit",
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      clearTimeout(timer);
+      return res.json().catch(function () { return null; }).then(function (json) {
+        if (!res.ok) throw new Error("http " + res.status + (json && json.message ? " " + json.message : ""));
+        return json;
+      });
+    }).then(function (json) {
+      if (!json || !(json.success === true || json.success === "true")) {
+        throw new Error((json && json.message) ? json.message : "not confirmed");
+      }
+      $("done-bar").textContent = t("doneBar");
+      $("done-title").textContent = t("doneTitle");
+      $("done-dlg").querySelectorAll("[data-i18n]").forEach(function (el) {
+        el.textContent = t(el.getAttribute("data-i18n"));
+      });
+      $("done-dlg").showModal();
+      $("done-ok").focus();
+      $("form-alert").classList.remove("show");
+    }).catch(function () {
+      clearTimeout(timer);
+      showError(t("sendFail"), c);
+    }).then(function () {
+      busy = false;
+      btn.disabled = false;
+      btn.textContent = c.custom ? t("ctaCustom") : t("cta");
+    });
+  }
+
+  $("submit-btn").addEventListener("click", submit);
+  $("request-form").addEventListener("submit", function (e) { e.preventDefault(); submit(); });
+
+  $("done-close").addEventListener("click", function () { $("done-dlg").close(); });
+  $("done-ok").addEventListener("click", function () { $("done-dlg").close(); });
+
+  // Honeypot
+  var hp = document.createElement("input");
+  hp.type = "text";
+  hp.id = "hp-field";
+  hp.tabIndex = -1;
+  hp.autocomplete = "off";
+  hp.setAttribute("aria-hidden", "true");
+  hp.className = "sr-only";
+  $("request-form").appendChild(hp);
+
+  /* -------------------------------- Init ------------------------------- */
+  try {
+    var saved = localStorage.getItem("city4all.lang");
+    if (saved === "en" || saved === "el") state.lang = saved;
+  } catch (e) { /* ignore */ }
+
+  state.sector = $("f-sector").value;
+  applyLang(state.lang);
+  render();
 })();
 </script>
 </body>
